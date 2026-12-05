@@ -113,6 +113,18 @@ JXJ 572 and six negative samples) — a prospective test of the second pass:
   CMTM6 and PSRC1 have no artefactual explanation. The Aug-2025 "paraspeckle
   gene" lists are from NGS1, the batch excluded elsewhere, and should be retired.
 
+**Fourth pass** (read composition, Oded's MLP question): the "78% of genes have
+higher intronic than exonic enrichment" number is a single global offset of
+$+0.23$ log2 shared by every gene — subtract it and exactly 50.0% are above zero,
+and three MALAT1 pulldowns of one RNA give offsets of $-0.11$, $+0.36$, $+0.48$.
+The offset is real (unspliced-junction reads per exonic read, $+0.21$ log2) but
+entirely global. An MLP given 18 features finds **no** interaction with read
+composition: out-of-sample gain from interaction terms is $-1.9\%$, rank 43 of 66
+label relabellings, and the one stratified gradient that appears is measurement
+attenuation (it vanishes in the best-measured third of genes, $-0.022$). Nothing
+learned on NGS4 transfers to NGS6 ($R^2 = -11\%$; $\rho = +0.021$ over 11,672 genes).
+See `analysis/mlp_interactions*.py`, `analysis/attenuation.py`, `figures/fig9_readcomp.png`.
+
 ## Data
 
 Not redistributed. The scripts expect, relative to the repo root:

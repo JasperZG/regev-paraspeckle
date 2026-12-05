@@ -102,9 +102,16 @@ ngsp = strip(pd.read_csv("work/counts_genespan.tsv", sep="\t", index_col=0))
 mex = strip(pd.read_csv("work/counts_malat1_exon.tsv", sep="\t", index_col=0))
 mit = strip(pd.read_csv("work/counts_malat1_intron.tsv", sep="\t", index_col=0))
 mgs = strip(pd.read_csv("work/counts_malat1_gene_span.tsv", sep="\t", index_col=0))
-SWAP = {"MALAT1_neg_Rep2": "MALAT1_40probes_Rep1", "MALAT1_40probes_Rep1": "MALAT1_neg_Rep2"}
-for D in (mex, mit, mgs):
-    D.rename(columns=SWAP, inplace=True)
+# NGS3 MALAT1 library labels, resolved from the data in analysis/malat1_blockers2.py.
+# The BAM filenames are scrambled, and scrambled more widely than the documented
+# count-sheet swap. Coverage shape pairs them at r = 0.981-0.995 within a pair against
+# 0.43-0.74 between, and MALAT1's share of nuclear reads says which pair is the
+# negatives (4.8 / 5.9% against 36.6-42.5%). Which positive pair carries the blocking
+# oligos is NOT resolvable from coverage: every blocker sits within 200 nt of an RT
+# probe and none is isolated. So they are named by pair, not by condition.
+M3_NEG = ["MALAT1_40probes_Rep1", "MALAT1_neg_Rep1"]
+M3_PAIR_B = ["MALAT1_40block_Rep1", "MALAT1_neg_Rep2"]
+M3_PAIR_C = ["MALAT1_40block_Rep2", "MALAT1_40probes_Rep2"]
 NNEG = ["neg_Rep1", "neg_Rep2"]
 NPROBE = [c for c in ngsp.columns if c not in NNEG]
 
@@ -124,10 +131,8 @@ def dvec(ex, it, g, pos, neg, anchor):
 CONTR = [("NEAT1, HeLa, NGS4", dvec(nex, nit, ngsp, NPROBE, NNEG, "NEAT1"), "#1b3f73"),
          ("MALAT1, HFF, NGS2", dvec(mex, mit, mgs, ["MALAT1_POS_Rep1", "MALAT1_POS_Rep2"],
                                     ["MALAT1_NEG_Rep1", "MALAT1_NEG_Rep2"], "MALAT1"), "#c7461e"),
-         ("MALAT1, HFF, NGS3 probes", dvec(mex, mit, mgs, ["MALAT1_40probes_Rep1", "MALAT1_40probes_Rep2"],
-                                           ["MALAT1_neg_Rep1", "MALAT1_neg_Rep2"], "MALAT1"), "#e8a33d"),
-         ("MALAT1, HFF, NGS3 block", dvec(mex, mit, mgs, ["MALAT1_40block_Rep1", "MALAT1_40block_Rep2"],
-                                          ["MALAT1_neg_Rep1", "MALAT1_neg_Rep2"], "MALAT1"), "#6b9b5c")]
+         ("MALAT1, HFF, NGS3 pair B", dvec(mex, mit, mgs, M3_PAIR_B, M3_NEG, "MALAT1"), "#e8a33d"),
+         ("MALAT1, HFF, NGS3 pair C", dvec(mex, mit, mgs, M3_PAIR_C, M3_NEG, "MALAT1"), "#6b9b5c")]
 bins = np.linspace(-1.5, 2.0, 95)
 for lab, d, col in CONTR:
     ax.hist(d, bins=bins, histtype="step", density=True, lw=1.1, color=col,
@@ -139,21 +144,22 @@ ax.set_ylabel("density")
 ax.set_ylim(0, 2.25)
 ax.legend(fontsize=5.4, frameon=False, loc="upper left", handlelength=1.1, labelspacing=0.4,
           borderaxespad=0.2)
-ax.text(0.015, 0.60, "every contrast: 50.0% of genes above its own offset",
-        transform=ax.transAxes, fontsize=5.6, color="0.25")
-ax.set_title("(a) one offset per library pair, nothing per gene", fontsize=8, loc="left")
+ax.set_title("(a) intron minus exon enrichment, per gene", fontsize=8, loc="left")
 
 # ------------------------------------------------------------ (b) model comparison
 ax = fig.add_subplot(G[0, 1])
+NEST = pd.read_pickle("work/mlp_nested.pkl")
 MODELS = [("linear\nmain", lambda d: d.values, "ridge"),
           ("linear\n+fI prod.", lin_inter, "ridge"),
           ("splines\nmain", spl_main, "ridge"),
           ("splines\n+fI tensors", spl_inter, "ridge"),
-          ("MLP", None, "mlp")]
+          ("MLP\nfixed", None, "mlp"),
+          ("MLP\ntuned", None, "nested")]
 X = M[FEATS]
 res = {}
 for resp in ["yE", "yI", "dIE"]:
-    res[resp] = [100 * loco(X, M[resp].values, M.seq, d, k) for _, d, k in MODELS]
+    res[resp] = [100 * NEST[resp]["mlp"] if k == "nested"
+                 else 100 * loco(X, M[resp].values, M.seq, d, k) for _, d, k in MODELS]
     print("(b)", resp, np.round(res[resp], 2).tolist(), flush=True)
 w, xs = 0.26, np.arange(len(MODELS))
 for i, (resp, lab, col) in enumerate([("yE", "exonic reads", "#6b9b5c"), ("yI", "intronic reads", "#1b3f73"),
@@ -164,9 +170,7 @@ ax.set_xticks(xs); ax.set_xticklabels([m[0] for m in MODELS], fontsize=5.6)
 ax.set_ylabel("out-of-sample variance explained (%)")
 ax.legend(fontsize=6, frameon=False, loc="upper right")
 ax.set_ylim(0, 13.5)
-ax.text(0.02, 0.97, "interaction gain, intron minus exon:\n$-$1.9%, rank 43 of 66 relabellings",
-        transform=ax.transAxes, fontsize=5.6, color="0.25", va="top")
-ax.set_title("(b) flexibility does not help", fontsize=8, loc="left")
+ax.set_title("(b) out-of-sample variance by model class", fontsize=8, loc="left")
 
 # ------------------------------------------- (c) the interaction is attenuation
 ax = fig.add_subplot(G[1, 0])
@@ -199,10 +203,9 @@ ax.axhline(0, color="0.3", lw=0.6)
 ax.set_xticks([0, 1, 2]); ax.set_xticklabels(LABS, fontsize=7)
 ax.set_xlabel("tercile of intronic read fraction")
 ax.set_ylabel("partial rho, intronic Alu vs\nintronic enrichment")
-ax.legend(fontsize=5.6, frameon=False, loc="lower right", title="genes grouped by how well\nthe response is measured",
-          title_fontsize=5.6)
+ax.legend(fontsize=5.6, frameon=False, loc="lower right")
 ax.set_ylim(0.05, 0.42)
-ax.set_title("(c) the one apparent interaction is measurement noise", fontsize=8, loc="left")
+ax.set_title("(c) Alu effect by read composition and depth", fontsize=8, loc="left")
 
 # ------------------------------------------------------------------- (d) transfer
 ax = fig.add_subplot(G[1, 1])
@@ -229,10 +232,7 @@ ax.set_xticks(xs); ax.set_xticklabels(names, fontsize=6)
 ax.set_ylabel("variance explained (%)")
 ax.set_ylim(-26, 17)
 ax.legend(fontsize=5.6, frameon=False, loc="upper right")
-ax.text(0.02, 0.06, "rho between the two batches'\ncolumns: %+.3f over %d genes"
-        % (stats.spearmanr(K4.y4.reindex(K6.index), K6.y6)[0], len(K6)),
-        transform=ax.transAxes, fontsize=5.6, color="0.25")
-ax.set_title("(d) nothing transfers to the clean batch", fontsize=8, loc="left")
+ax.set_title("(d) NGS4-fitted models scored on NGS6", fontsize=8, loc="left")
 print("(d) within", np.round(within, 2).tolist(), "onto6", np.round(onto6, 2).tolist(),
       "fit6", np.round(fit6, 2).tolist(), flush=True)
 

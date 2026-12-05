@@ -22,7 +22,16 @@ from scipy import stats
 
 NEAT1, MALAT1 = "ENSG00000245532", "ENSG00000251562"
 NPOS = (65422774 + 65445540) / 2
-SWAP = {"MALAT1_neg_Rep2": "MALAT1_40probes_Rep1", "MALAT1_40probes_Rep1": "MALAT1_neg_Rep2"}
+# NGS3 MALAT1 library labels, resolved from the data in analysis/malat1_blockers2.py.
+# The BAM filenames are scrambled, and scrambled more widely than the documented
+# count-sheet swap. Coverage shape pairs them at r = 0.981-0.995 within a pair against
+# 0.43-0.74 between, and MALAT1's share of nuclear reads says which pair is the
+# negatives (4.8 / 5.9% against 36.6-42.5%). Which positive pair carries the blocking
+# oligos is NOT resolvable from coverage: every blocker sits within 200 nt of an RT
+# probe and none is isolated. So they are named by pair, not by condition.
+M3_NEG = ["MALAT1_40probes_Rep1", "MALAT1_neg_Rep1"]
+M3_PAIR_B = ["MALAT1_40block_Rep1", "MALAT1_neg_Rep2"]
+M3_PAIR_C = ["MALAT1_40block_Rep2", "MALAT1_40probes_Rep2"]
 
 feat = pd.read_csv("work/gene_features_gencode_v39.tsv", sep="\t", index_col=0)
 feat.index = feat.index.str.split(".").str[0]; feat = feat[~feat.index.duplicated()]
@@ -32,7 +41,7 @@ def load(p, swap=False):
     d = pd.read_csv(p, sep="\t", index_col=0)
     d.index = d.index.astype(str).str.split(".").str[0]
     d = d.groupby(level=0).sum()
-    return d.rename(columns=SWAP) if swap else d
+    return d
 
 
 def sizefactors(C):
@@ -75,8 +84,8 @@ print("\n=== spliceosomal snRNA recovery, each pulldown against its own no-probe
 M = {}
 for tag, pos, neg in [
         ("NGS2 MALAT1 POS (HFF)", ["MALAT1_POS_Rep1", "MALAT1_POS_Rep2"], ["MALAT1_NEG_Rep1", "MALAT1_NEG_Rep2"]),
-        ("NGS3 MALAT1 40probes (HFF)", ["MALAT1_40probes_Rep1", "MALAT1_40probes_Rep2"], ["MALAT1_neg_Rep1", "MALAT1_neg_Rep2"]),
-        ("NGS3 MALAT1 40block (HFF)", ["MALAT1_40block_Rep1", "MALAT1_40block_Rep2"], ["MALAT1_neg_Rep1", "MALAT1_neg_Rep2"])]:
+        ("NGS3 MALAT1 pair B (HFF)", M3_PAIR_B, M3_NEG),
+        ("NGS3 MALAT1 pair C (HFF)", M3_PAIR_C, M3_NEG)]:
     M[tag] = lfc(gm, pos, neg); snrna_test(tag, M[tag])
 snrna_test("NGS4 NEAT1, all 10 positives (HeLa)", lfc(C4, [c for c in C4.columns if not c.startswith("neg_")], ["neg_Rep1", "neg_Rep2"]))
 C6 = load("work/counts_ngs6_genespan.tsv")
@@ -124,7 +133,7 @@ def halo(tag, gsf, exf, itf, pos, neg, swap=False):
 halo("NEAT1 anchor NGS4 (HeLa)", "work/counts_genespan.tsv", "work/counts_exon.tsv", "work/counts_intron.tsv",
      [c for c in C4.columns if not c.startswith("neg_")], ["neg_Rep1", "neg_Rep2"])
 for tag, pos, neg in [("MALAT1 NGS2 (HFF)", ["MALAT1_POS_Rep1", "MALAT1_POS_Rep2"], ["MALAT1_NEG_Rep1", "MALAT1_NEG_Rep2"]),
-                      ("MALAT1 NGS3 40block (HFF)", ["MALAT1_40block_Rep1", "MALAT1_40block_Rep2"], ["MALAT1_neg_Rep1", "MALAT1_neg_Rep2"])]:
+                      ("MALAT1 NGS3 pair C (HFF)", M3_PAIR_C, M3_NEG)]:
     halo(tag, "work/counts_malat1_gene_span.tsv", "work/counts_malat1_exon.tsv", "work/counts_malat1_intron.tsv", pos, neg, swap=True)
 
 print("\n=== cross-anchor: does either anchor capture the other RNA?")

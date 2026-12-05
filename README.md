@@ -98,7 +98,7 @@ JXJ 572 and six negative samples) — a prospective test of the second pass:
   three unrelated families, no probe sharing even a 12-mer with them; survives
   length matching). The NEAT1 anchor: +0.06 and +0.04, p = 0.5 and 0.76.
 - **The cis halo is a property of the assay.** Both MALAT1 anchors reproduce it
-  (intron +0.34/+0.60 within 0.5 Mb vs NEAT1's +0.50), in a different cell line,
+  (intron +0.27 to +0.64 within 0.5 Mb vs NEAT1's +0.50), in a different cell line,
   with the same decay and 3:1 intron bias. Neither anchor captures the other RNA
   (NEAT1 -0.11 to -0.39 in MALAT1 pulldowns; MALAT1 -0.18 in NEAT1's).
 - **A-to-I editing does not survive the Alu confound** (editing rho 0.18 vs Alu
@@ -116,12 +116,15 @@ JXJ 572 and six negative samples) — a prospective test of the second pass:
 **Fourth pass** (read composition, Oded's MLP question): the "78% of genes have
 higher intronic than exonic enrichment" number is a single global offset of
 $+0.23$ log2 shared by every gene — subtract it and exactly 50.0% are above zero,
-and three MALAT1 pulldowns of one RNA give offsets of $-0.11$, $+0.36$, $+0.48$.
+and three MALAT1 pulldowns of one RNA give offsets of $-0.11$, $+0.38$, $+0.46$.
 The offset is real (unspliced-junction reads per exonic read, $+0.21$ log2) but
 entirely global. An MLP given 18 features finds **no** interaction with read
-composition: out-of-sample gain from interaction terms is $-1.9\%$, rank 43 of 66
-label relabellings, and the one stratified gradient that appears is measurement
-attenuation (it vanishes in the best-measured third of genes, $-0.022$). Nothing
+composition: with architecture and penalty chosen inside the training folds it ties
+the additive spline model ($6.02/10.06/7.62\%$ vs $5.54/10.39/7.74\%$) while electing
+the smallest architecture on offer in 20+/23 folds; explicit interaction terms cost
+1.3-3.0 points; the out-of-sample gain ranks 43 of 66 label relabellings; and the one
+stratified gradient that appears is measurement attenuation (it vanishes in the
+best-measured third of genes, $-0.022$). Nothing
 learned on NGS4 transfers to NGS6 ($R^2 = -11\%$; $\rho = +0.021$ over 11,672 genes).
 See `analysis/mlp_interactions*.py`, `analysis/attenuation.py`, `figures/fig9_readcomp.png`.
 

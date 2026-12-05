@@ -388,7 +388,7 @@ P(tbl([
 P(new Paragraph({ spacing: { after: 100 } }));
 P(b(0, [run("Two things I had wrong, both now fixed. ", { bold: true }), run("First, NEAT1_SA is not a probe control. SA is sodium arsenite: the SA negative libraries carry HMOX1 up 84-fold, MT2A 28-fold, HSPA1A 15-fold and ATF3 and DDIT3 15-fold, and the lab's own comparison sheet labels the two arms \"normal\" and \"SA\". It is a stress arm, and the JXJ 572 artefact is in it too (H3-3A +2.85, DHRS4-AS1 +2.54, TMEM9B-AS1 +2.48). Second, there is no scrambled or antisense probe anywhere in this project. Every oligo in every sheet is antisense to its target and every negative is a no-probe control. That gap is still open.")]));
 P(b(0, [run("The MALAT1 and SON libraries are HFF, not HeLa. ", { bold: true }), run("I checked rather than assuming: chrY runs 617-946 CPM and COL1A2 1,677-2,801 CPM in all ten MALAT1 libraries, against 8 CPM and 0 in the HeLa NEAT1 libraries. The lab flagged the same thing on 3 Nov. So the MALAT1 arm is not a matched control for the HeLa experiments. It is still a control on the method, which is what I use it for below.")]));
-P(b(1, "Also corrected: the NGS3 MALAT1 columns have a documented neg_Rep2 / 40probes_Rep1 swap, visible in the data because the \"negative\" carries 349,000 CPM of MALAT1. Everything below uses the corrected assignment."));
+P(b(1, "Also corrected: the NGS3 MALAT1 libraries are mislabelled, visible in the data because a \"negative\" carries 349,000 CPM of MALAT1. I first applied the documented count-sheet swap; the BAM filenames turn out to be scrambled more widely than that, and section 31 resolves them from the data. The two true negatives are the same either way, so everything below holds; only the names of the two positive conditions change."));
 
 // ============================ 25. the method control ============================
 P(p([run("The MALAT1 anchor shows what a real co-resident looks like", { bold: true })]));
@@ -398,8 +398,8 @@ P(new Paragraph({ spacing: { before: 60, after: 120 } }));
 P(tbl([
   [{ t: "pulldown", b: true }, { t: "anchor log2", b: true }, { t: "spliceosomal snRNA median", b: true }, { t: "mRNA median", b: true }, { t: "p", b: true }],
   [{ t: "NGS2 MALAT1 (HFF)" }, { t: "+3.81" }, { t: "+1.34" }, { t: "+0.01" }, { t: "5e-6" }],
-  [{ t: "NGS3 MALAT1 40probes (HFF)" }, { t: "+3.54" }, { t: "+1.00" }, { t: "-0.01" }, { t: "7e-6" }],
-  [{ t: "NGS3 MALAT1 40block (HFF)" }, { t: "+3.61" }, { t: "+0.96" }, { t: "-0.02" }, { t: "1e-5" }],
+  [{ t: "NGS3 MALAT1 pair B (HFF)" }, { t: "+3.67" }, { t: "+1.09" }, { t: "-0.02" }, { t: "6e-6" }],
+  [{ t: "NGS3 MALAT1 pair C (HFF)" }, { t: "+3.46" }, { t: "+0.85" }, { t: "-0.02" }, { t: "1e-5" }],
   [{ t: "NGS4 NEAT1, 10 libraries (HeLa)" }, { t: "+3.6" }, { t: "+0.06" }, { t: "0.00" }, { t: "0.50" }],
   [{ t: "NGS6 NEAT1, 10 libraries (HeLa)" }, { t: "+4.6" }, { t: "+0.04" }, { t: "0.00" }, { t: "0.76" }],
 ], [3000, 1500, 2400, 1300, 1000]));
@@ -415,7 +415,7 @@ P(tbl([
   [{ t: "anchor (corrected, intron / exon)", b: true }, { t: "0.5 Mb", b: true }, { t: "1 Mb", b: true }, { t: "2 Mb", b: true }, { t: "5 Mb", b: true }],
   [{ t: "NEAT1, NGS4, HeLa" }, { t: "+0.50 / +0.18" }, { t: "+0.38 / +0.10" }, { t: "+0.27 / +0.08" }, { t: "+0.09 / +0.03" }],
   [{ t: "MALAT1, NGS2, HFF" }, { t: "+0.34 / +0.13" }, { t: "+0.34 / +0.09" }, { t: "+0.17 / +0.07" }, { t: "+0.13 / +0.03" }],
-  [{ t: "MALAT1, NGS3 40block, HFF" }, { t: "+0.60 / +0.18" }, { t: "+0.56 / +0.11" }, { t: "+0.41 / +0.08" }, { t: "+0.20 / -0.00" }],
+  [{ t: "MALAT1, NGS3 pair C, HFF" }, { t: "+0.64 / +0.29" }, { t: "+0.56 / +0.11" }, { t: "+0.41 / +0.08" }, { t: "+0.20 / -0.00" }],
 ], [3400, 1600, 1600, 1600, 1600]));
 P(new Paragraph({ spacing: { after: 100 } }));
 P(b(0, "Same size, same decay, same three-to-one intron bias, in two different cell lines with two different anchor RNAs and two different probe sets. A speckle RNA in fibroblasts produces the halo as strongly as a paraspeckle RNA in HeLa. Whatever it is, it is not paraspeckle co-residency. The straightforward reading is that a tethered reverse transcriptase sitting at a locus labels nascent transcripts from the chromatin around it, and that is a property of the method."));
@@ -481,11 +481,11 @@ P(tbl([
   [{ t: "contrast", b: true }, { t: "% intron > exon", b: true }, { t: "offset, log2", b: true }, { t: "% above its own offset", b: true }],
   [{ t: "NEAT1, HeLa, NGS4" }, { t: "75.5" }, { t: "+0.24" }, { t: "50.0" }],
   [{ t: "MALAT1, HFF, NGS2" }, { t: "34.7" }, { t: "−0.11" }, { t: "50.0" }],
-  [{ t: "MALAT1, HFF, NGS3, 40 probes" }, { t: "80.3" }, { t: "+0.36" }, { t: "50.0" }],
-  [{ t: "MALAT1, HFF, NGS3, 40 block" }, { t: "84.4" }, { t: "+0.48" }, { t: "50.0" }],
+  [{ t: "MALAT1, HFF, NGS3, pair B" }, { t: "80.8" }, { t: "+0.38" }, { t: "50.0" }],
+  [{ t: "MALAT1, HFF, NGS3, pair C" }, { t: "84.5" }, { t: "+0.46" }, { t: "50.0" }],
 ], [3100, 2000, 1700, 2200]));
 P(new Paragraph({ spacing: { after: 100 } }));
-P(b(0, "Three pulldowns of the same RNA give offsets of −0.11, +0.36 and +0.48. The size of it tracks the library pair, not the anchor, and the NEAT1 number sits in the middle of that range. And all four land on 50.0% once each is measured against its own offset."));
+P(b(0, "Three pulldowns of the same RNA give offsets of −0.11, +0.38 and +0.46. The size of it tracks the library pair, not the anchor, and the NEAT1 number sits in the middle of that range. And all four land on 50.0% once each is measured against its own offset."));
 P(b(0, [run("The offset itself is real, and I got this wrong the first time. ", { bold: true }), run("My first check normalised the exon-intron junction reads to counts per million, which is useless here because NEAT1 takes roughly 30% of each probe library and deflates everyone else's CPM. Done properly, as a ratio inside each library, the probe libraries do carry more unprocessed RNA: unspliced-junction reads per exonic read are 0.0206 against 0.0178, which is +0.21 log2, and the intron-to-exon ratio is +0.30. Those two measures are independent and the junction one cannot be a length or GC artefact, because the windows straddling an exon-intron boundary are all 20 nt. So a chromatin-proximal RT does pull down somewhat more unspliced RNA, which is what you would expect. With two negatives it is p = 0.03 and p = 0.18 across libraries, so it is suggestive rather than established.")]));
 P(b(1, "The thing that matters is that none of it is per-gene. No gene is more unprocessed in the pulldown than any other gene is."));
 P(p([run("The MLP", { bold: true })]));
@@ -497,10 +497,13 @@ P(tbl([
   [{ t: "linear + products with read fraction" }, { t: "6.01%" }, { t: "9.89%" }, { t: "7.92%" }],
   [{ t: "splines, main effects" }, { t: "5.54%" }, { t: "10.39%" }, { t: "7.74%" }],
   [{ t: "splines + tensors with read fraction" }, { t: "4.96%" }, { t: "9.30%" }, { t: "6.65%" }],
-  [{ t: "MLP" }, { t: "1.74%" }, { t: "6.56%" }, { t: "5.00%" }],
+  [{ t: "MLP, fixed settings (64-32, alpha 0.01)" }, { t: "1.74%" }, { t: "6.56%" }, { t: "5.00%" }],
+  [{ t: "MLP, settings chosen inside the training folds" }, { t: "6.02%" }, { t: "10.06%" }, { t: "7.62%" }],
 ], [3400, 1900, 1900, 1800]));
 P(new Paragraph({ spacing: { after: 100 } }));
-P(b(0, [run("Flexibility makes it worse, every time. ", { bold: true }), run("Explicit products with read fraction buy about half a point. The full tensor interaction and the MLP both lose ground, and the MLP loses the most, down to 1.74% on the exonic response against 5.54% for an additive spline model. That is the signature of a surface with no interactions in it: the extra capacity has nothing to fit and spends itself on noise.")]));
+P(b(0, [run("Flexibility buys nothing, and I had to correct myself here. ", { bold: true }), run("My first run fixed the MLP at 64-32 units with alpha 0.01 and it came last on all three responses, which I wrote up as flexibility actively hurting. That was my tuning, not the data: 64-32 is the worst architecture in the sweep and 8 units is the best, and raising alpha from 0.01 to 1.0 lifts the exonic response from 1.74% to 6.02%. Selecting alpha on the same held-out score I was reporting is selection on the test set, so I redid it with architecture and alpha chosen by an inner 3-fold split of the training chromosomes only. Then the MLP lands at 6.02%, 10.06% and 7.62% against the additive model's 5.54%, 10.39% and 7.74%. Parity, within half a point either way.")]));
+P(b(1, "Which is the same answer stated more carefully. A model free to represent any interaction, tuned honestly, does exactly as well as one that cannot represent interactions at all. And it gets there by choosing to be nearly additive: the inner CV picks the smallest architecture on offer, 8 hidden units, in 20 of 23 folds for the exonic response and 22 of 23 for the intronic one, with the strongest penalty in the grid almost every time."));
+P(b(1, "The explicit interaction terms are the cleaner statement anyway, because they are interpretable and they are unambiguous: spline tensors with read fraction cost 2.5, 1.3 and 3.0 points against the additive model on the three responses."));
 P(b(0, [run("The relabelling null says the same thing twice over. ", { bold: true }), run("Under all 66 ways of calling two of the twelve libraries the negatives, the real split's interaction gain is −1.87% and ranks 43rd of 66. Forty-two fake contrasts gain more from interaction terms than the real one does. On the intronic response the gain is −0.80%, rank 26 of 66. Friedman's H, which measures how much of the fitted surface is interaction rather than addition, ranks the real contrast 23rd to 66th of 66 across the eight pairs Oded cared about, so the true split is less interactive than almost every fake one.")]));
 P(b(1, "Worth noting while I am here: the main-effects model explains 9.68% of the intronic response out of sample, and that ranks 15th of 66. Fourteen relabellings do better. So even the main effects on the intronic response are not specific to the pulldown, they are the generic GC, length and Alu structure that any 2-against-10 split of these libraries produces. The permutation uses 3-fold chromosome-grouped folds rather than full leave-one-out, so its numbers are a shade below the table above."));
 P(p([run("The three questions, one at a time", { bold: true })]));
@@ -520,8 +523,37 @@ P(p([run("What I would tell Oded", { bold: true })]));
 P(b(0, "The idea is right and the result is negative, cleanly. There is no interaction between read composition and the other gene features, by four independent tests: the out-of-sample gain from interaction terms is negative, it ranks 43rd of 66 relabellings, Friedman's H puts the real contrast below almost every fake one, and the single gradient that did appear is attenuation and disappears in the well-measured genes."));
 P(b(0, "The nascent question has a real answer but a smaller one than the 78% suggests. These libraries do carry about 15 to 20% more unprocessed RNA than their negatives, by two independent measures. That is a global property of a chromatin-proximal reverse transcriptase, it varies more between library pairs than between anchors, and no individual gene is preferentially unprocessed in the pulldown."));
 P(b(0, [run("The one thing that would change this: the NGS6 BAMs. ", { bold: true }), run("Everything above rests on a batch I already know is dominated by one bad oligo, and the clean batch cannot be split into introns and exons without the alignments. The reads exist. This is now the top item on the list, above the ones in the previous section, because it is the only way to ask Oded's question in data where the answer would mean something.")]));
+P(img("fig10_mlp_curves.png", 620, 469));
+P(cap([run("Fig 10. ", { bold: true }), run("Fitting diagnostics for the MLP. (a) Training loss, solid, and the internal validation R2, dashed, per epoch. (b) Out-of-sample variance explained against hidden layer size, dotted lines being the additive spline model on the same features. (c) The same against the L2 penalty. (d) The same against training set size. The model I first used, 64-32 units at alpha 0.01, is the worst point in (b) and sits at the left of (c), which is why the first write-up overstated the case.")]));
 P(img("fig9_readcomp.png", 620, 486));
-P(cap([run("Fig 9. ", { bold: true }), run("Read composition, and what a free-form model finds in it. (a) The per-gene difference between intronic and exonic log2 enrichment, for the NEAT1 anchor and the three MALAT1 pulldowns; dotted lines are each contrast's own median. (b) Out-of-sample variance explained with whole chromosomes held out, by model class and response. (c) The partial correlation between intronic Alu content and intronic enrichment, across terciles of intronic read fraction, with genes first split by intronic read depth. (d) Models fitted on NGS4 and scored on NGS6, against models fitted on NGS6 itself.")]));
+P(cap([run("Fig 9. ", { bold: true }), run("Read composition, and what a free-form model finds in it. (a) The per-gene difference between intronic and exonic log2 enrichment, for the NEAT1 anchor and the three MALAT1 pulldowns; dotted lines are each contrast's own median. (b) Out-of-sample variance explained with whole chromosomes held out, by model class and response; the two MLP bars are the fixed settings I first used and the same model with architecture and penalty chosen inside the training folds. (c) The partial correlation between intronic Alu content and intronic enrichment, across terciles of intronic read fraction, with genes first split by intronic read depth. (d) Models fitted on NGS4 and scored on NGS6, against models fitted on NGS6 itself.")]));
+
+// ============================ 31. NGS3 and the blockers ============================
+P(p([run("NGS3, the blockers, and a labelling problem in my own analysis", { bold: true })]));
+P(b(0, "Oded pointed at NGS3: MALAT1 plus a set of blocking oligos meant to stop the tethered RT running too far along the anchor. I had already used NGS3 as the method control, but I had not looked at the blockers, and looking properly turned up something I had wrong."));
+P(b(0, [run("The six NGS3 MALAT1 BAM filenames are scrambled, and scrambled differently from the count-sheet swap I had been applying. ", { bold: true }), run("The folder's own MALAT1_coverage_NGS3 README documents this and says so explicitly: \"this is not the neg_Rep2 to 40probes_Rep1 swap documented for the NGS3 count sheets, it is a different, wider scramble\". My counts came from those BAMs, so the count-sheet swap was the wrong fix to apply to them.")]));
+P(b(0, "I resolved the labels from the data rather than taking the README's word for it. Two statistics, both unambiguous:"));
+P(b(1, "MALAT1's share of nuclear reads separates negatives from positives with no overlap: 4.8% and 5.9% against 36.6 to 42.5%. My numbers reproduce the folder's to two decimal places, so the two pipelines agree exactly."));
+P(b(1, "Coverage shape along the transcript body pairs the libraries at r = 0.981 to 0.995 within a pair, against 0.43 to 0.74 between pairs. Three clean pairs, with a gap of 0.25 to the next best partner in every case."));
+P(new Paragraph({ spacing: { before: 60, after: 120 } }));
+P(tbl([
+  [{ t: "BAM filename", b: true }, { t: "MALAT1 % of nuclear", b: true }, { t: "what it actually is", b: true }],
+  [{ t: "MALAT1_40probes_Rep1" }, { t: "4.76" }, { t: "negative" }],
+  [{ t: "MALAT1_neg_Rep1" }, { t: "5.89" }, { t: "negative" }],
+  [{ t: "MALAT1_40block_Rep1" }, { t: "42.47" }, { t: "pair B" }],
+  [{ t: "MALAT1_neg_Rep2" }, { t: "39.08" }, { t: "pair B" }],
+  [{ t: "MALAT1_40block_Rep2" }, { t: "36.64" }, { t: "pair C" }],
+  [{ t: "MALAT1_40probes_Rep2" }, { t: "37.79" }, { t: "pair C" }],
+], [3000, 2600, 2600]));
+P(new Paragraph({ spacing: { after: 100 } }));
+P(b(0, [run("What this breaks, and what it does not. ", { bold: true }), run("My old swap put both true negatives in the negative group, which is the part that matters, so every MALAT1-against-negative result stands: the spliceosomal snRNAs come down with MALAT1 at +1.09 and +0.85 by pair against mRNA at −0.02, p = 6e-6 and 1e-5, MALAT1 itself at +3.67 and +3.46, NEAT1 negative in both. The halo is still there, +0.54 and +0.64 intron within 0.5 Mb. The intron-minus-exon offsets are +0.38 and +0.46. What it does break is that what I called \"40 probes\" and \"40 block\" each contained one library from each pair, so they were two arbitrary mixtures of the same four positives, not two conditions. Numerically they came out at +0.37 and +0.48 against the correct +0.38 and +0.46, which is why nothing downstream moved; but the labels were wrong and they are now corrected everywhere.")]));
+P(b(0, [run("Which pair carries the blockers, I cannot tell from the data, and I think nobody can from this design. ", { bold: true }), run("I tried three ways and all three fail for the same structural reason.")]));
+P(b(1, "Per-site RT stops at the blocker's high edge. The 40 blockers sit in nine tight patches with 2 to 60 nt internal spacing, so a window taken above one blocker usually contains another. Requiring 120 nt of clear space on both sides leaves zero of the 40 blockers usable."));
+P(b(1, "Within-library coverage step across each blocker. Gives block-to-probe ratios of 0.96 and 0.96 in pair B against 0.93 and 0.93 in pair C, consistent in direction across replicates but not significant (p = 0.10 to 0.81), and the negatives, which have no oligos at all, score 0.91 and 0.77. A statistic that moves that much in libraries with nothing to block is not measuring blocking."));
+P(b(1, "Patch-level steps normalised to the negatives, which would remove MALAT1's intrinsic coverage shape. The 40 RT probes have median spacing about 175 nt and tile the same stretch, so every one of the nine blocker patches has an RT probe within 200 nt. Zero usable patches."));
+P(b(0, "So the blockers and the RT probes occupy the same territory at similar density, and the probes are themselves RT initiation sites that reshape coverage locally. There is no window in which a blocker's effect can be read without a probe's effect sitting on top of it. The folder's own test, an RT-stop peak at exactly +19 with a step ratio of 1.38 against 1.12, uses all 40 blockers and so carries that confound; I would not call it settled, and the README itself says the assignment \"has not yet been confirmed against the sample sheet\"."));
+P(b(0, [run("This is worth someone's five minutes. ", { bold: true }), run("Pulling the actual sample sheet for the April NGS3 run would settle in one look what three statistical approaches cannot. Until then both NGS3 MALAT1 conditions should be reported as pair B and pair C.")]));
+P(b(0, [run("And the thing I actually wanted from NGS3 is not in it. ", { bold: true }), run("The reason to care about blockers is that RT reach is the parameter setting how far probe cross-hybridisation and the locus halo can travel, and it has only ever been inferred in this project, never measured. Measuring it needs coverage decaying away from an isolated initiation site, and with 40 probes at 175 nt median spacing only 4 of them have a kilobase of clear space below. That is not enough. If the next MALAT1 experiment leaves a few deliberate 1 to 2 kb holes in the probe layout, the reach falls straight out of the coverage, and it would constrain component 3 of the model directly.")]));
 
 const doc = new Document({
   numbering,

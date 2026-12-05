@@ -40,18 +40,25 @@ def sizefactors(C):
 
 # =========================================================== A. the MALAT1 anchor
 print("== A. is the intron-over-exon offset specific to NEAT1? ==")
-SWAP = {"MALAT1_neg_Rep2": "MALAT1_40probes_Rep1", "MALAT1_40probes_Rep1": "MALAT1_neg_Rep2"}
+# NGS3 MALAT1 library labels, resolved from the data in analysis/malat1_blockers2.py.
+# The BAM filenames are scrambled, and scrambled more widely than the documented
+# count-sheet swap. Coverage shape pairs them at r = 0.981-0.995 within a pair against
+# 0.43-0.74 between, and MALAT1's share of nuclear reads says which pair is the
+# negatives (4.8 / 5.9% against 36.6-42.5%). Which positive pair carries the blocking
+# oligos is NOT resolvable from coverage: every blocker sits within 200 nt of an RT
+# probe and none is isolated. So they are named by pair, not by condition.
+M3_NEG = ["MALAT1_40probes_Rep1", "MALAT1_neg_Rep1"]
+M3_PAIR_B = ["MALAT1_40block_Rep1", "MALAT1_neg_Rep2"]
+M3_PAIR_C = ["MALAT1_40block_Rep2", "MALAT1_40probes_Rep2"]
 mex = strip(pd.read_csv("work/counts_malat1_exon.tsv", sep="\t", index_col=0))
 mit = strip(pd.read_csv("work/counts_malat1_intron.tsv", sep="\t", index_col=0))
 mgs = strip(pd.read_csv("work/counts_malat1_gene_span.tsv", sep="\t", index_col=0))
-for D in (mex, mit, mgs):
-    D.rename(columns=SWAP, inplace=True)
 
 CONTRASTS = [
     ("NEAT1 / HeLa (NGS4, 10 probe libs)", None, None),
     ("MALAT1 / HFF (NGS2)", ["MALAT1_POS_Rep1", "MALAT1_POS_Rep2"], ["MALAT1_NEG_Rep1", "MALAT1_NEG_Rep2"]),
-    ("MALAT1 / HFF (NGS3, 40 probes)", ["MALAT1_40probes_Rep1", "MALAT1_40probes_Rep2"], ["MALAT1_neg_Rep1", "MALAT1_neg_Rep2"]),
-    ("MALAT1 / HFF (NGS3, 40 block)", ["MALAT1_40block_Rep1", "MALAT1_40block_Rep2"], ["MALAT1_neg_Rep1", "MALAT1_neg_Rep2"]),
+    ("MALAT1 / HFF (NGS3, pair B)", M3_PAIR_B, M3_NEG),
+    ("MALAT1 / HFF (NGS3, pair C)", M3_PAIR_C, M3_NEG),
 ]
 
 def decompose(ex, it, gs, pos, neg, anchor_name):
